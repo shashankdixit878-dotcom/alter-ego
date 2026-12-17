@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:search" content="ALTER EGO: a calm, premium personal growth app where five alter egos (Study, Physique, Mindset, Self-Control, Skills) level up through missions, habits, a Pomodoro timer, calendar, reminders and achievements.">
+<title>ALTER EGO</title>
+<style>
+:root{--bg:#09090D;--bg2:#111118;--card:#15151D;--tx:#FFFFFF;--mut:#92929F;--red:#D71935;--red2:#8E1428;--ok:#6BAA75;--neg:#E0646F;--line:rgba(255,255,255,.07);--glass:rgba(21,21,29,.72)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100%;-webkit-font-smoothing:antialiased}
+body{padding-top:env(safe-area-inset-top,0px)}
+#app{max-width:640px;margin:0 auto;padding:20px 18px 130px}
+h1,h2,h3{margin:0;font-weight:500;letter-spacing:.01em}
+h2{font-size:24px;font-weight:400}
+.muted{color:var(--mut);font-size:13px}
+.label{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.card{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.wrap{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.btn{background:var(--red);color:#fff;border:0;border-radius:14px;padding:11px 16px;font-size:15px;cursor:pointer;transition:transform .2s ease,opacity .2s ease;font-family:inherit}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--tx)}
+.btn.small{padding:7px 12px;font-size:13px;border-radius:12px}
+.btn.wide{width:100%}
+.btn.soft{background:rgba(215,25,53,.14);color:#ff8a9a}
+input,select,textarea{width:100%;background:rgba(255,255,255,.03);border:1px solid var(--line);color:var(--tx);border-radius:14px;padding:12px;font-size:16px;margin:6px 0 10px;font-family:inherit;outline:none;color-scheme:dark}
+input:focus,select:focus,textarea:focus{border-color:rgba(215,25,53,.5)}
+.bar{height:6px;background:rgba(255,255,255,.06);border-radius:99px;overflow:hidden}
+.bar>div{height:100%;background:linear-gradient(90deg,var(--red2),var(--red));border-radius:99px;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.pill{font-size:11px;border:1px solid var(--line);border-radius:99px;padding:3px 9px;color:var(--mut);white-space:nowrap}
+.neg{color:var(--neg)}.pos{color:var(--ok)}
+.empty{color:var(--mut);text-align:center;padding:22px 10px;font-size:14px}
+.sec{margin:26px 0 12px;display:flex;justify-content:space-between;align-items:baseline}
+.chip{font-size:12px;padding:7px 12px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--mut);cursor:pointer;font-family:inherit}
+.chip.on{color:#fff;border-color:rgba(215,25,53,.6);background:rgba(215,25,53,.18)}
+.item{padding:14px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0;padding-top:4px}
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;gap:2px;background:rgba(17,17,24,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:26px;padding:7px;z-index:5;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.dock button{background:none;border:0;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:3px;width:64px;padding:8px 0;border-radius:18px;cursor:pointer;font-family:inherit;transition:color .3s ease,background .3s ease}
+.dock button span{font-size:10px;letter-spacing:.04em}
+.dock button.on{color:#fff;background:rgba(215,25,53,.16)}
+.dock button.on svg{stroke:var(--red)}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.tile{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:3/4;background:#14141c;border:1px solid var(--line);cursor:pointer;transition:transform .4s cubic-bezier(.2,.7,.2,1),border-color .4s ease}
+.tile:active{transform:scale(.98)}
+.tile:hover{border-color:rgba(215,25,53,.45)}
+.tile.span2{grid-column:span 2;aspect-ratio:16/8}
+.tile img,.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s ease}
+.tile:hover img{transform:scale(1.04)}
+.ph{display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 40% 30%,#2a0f18,#111118 70%);color:rgba(215,25,53,.85);font-size:56px;font-weight:300}
+.shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(9,9,13,.96) 0%,rgba(9,9,13,.2) 55%,transparent 75%);pointer-events:none}
+.tinfo{position:absolute;left:14px;right:14px;bottom:14px}
+.tn{font-size:12px;letter-spacing:.2em}
+.tl{font-size:12px;color:var(--mut);margin:5px 0 9px}
+.bar.thin{height:3px}
+.ring{position:relative;width:104px;height:104px;flex:0 0 104px}
+.ring svg{transform:rotate(-90deg)}
+.ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin:0 -18px;padding-left:18px;padding-right:18px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip .tile{flex:0 0 150px;scroll-snap-align:start}
+.hero{position:relative;height:58vh;min-height:340px;border-radius:26px;overflow:hidden;margin:-4px 0 14px;border:1px solid var(--line)}
+.hero img,.hero .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .shade{background:linear-gradient(to top,rgba(9,9,13,1) 0%,rgba(9,9,13,.35) 45%,transparent 70%)}
+.hero .tinfo{left:22px;right:22px;bottom:22px}
+.badge{border:1px solid var(--line);border-radius:18px;padding:14px;text-align:center}
+.badge.on{border-color:rgba(215,25,53,.5);background:rgba(215,25,53,.08)}
+.badge.off{opacity:.45}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.cal .dw{font-size:10px;color:var(--mut);letter-spacing:.1em}
+.cal .d{aspect-ratio:1;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--mut);border:1px solid var(--line)}
+.cal .d.today{border-color:rgba(255,255,255,.35);color:#fff}
+.cal .d.done{background:rgba(215,25,53,.55);color:#fff;border-color:transparent}
+.cal .d.avoid{background:rgba(107,170,117,.35);color:#fff;border-color:transparent}
+.cal .d.slip{background:rgba(224,100,111,.2);color:#ffb3ba;border-color:transparent}
+.cal .d.blank{border:0}
+.legend{display:flex;gap:14px;font-size:11px;color:var(--mut);margin-top:10px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.sum{position:fixed;inset:0;z-index:20;background:#060608;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;animation:fadeIn 1.2s ease both;overflow:hidden}
+.sum .glowbg{position:absolute;inset:-20%;background:radial-gradient(circle at 50% 35%,rgba(142,20,40,.38),transparent 60%);animation:breathe 7s ease-in-out infinite;pointer-events:none}
+.sum .art{position:relative;width:min(250px,68vw);aspect-ratio:3/4;border-radius:24px;overflow:hidden;animation:artIn 3.4s cubic-bezier(.2,.6,.2,1) .3s both;box-shadow:0 30px 90px rgba(0,0,0,.7),0 0 0 1px var(--line)}
+.sum .art img,.sum .art .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sum .name{font-size:28px;letter-spacing:.3em;margin:24px 0 6px;font-weight:300;padding-left:.3em}
+.sum .name span{display:inline-block;opacity:0;filter:blur(8px);animation:nameIn 1.1s ease forwards}
+.sum .line{width:0;height:1px;background:var(--red);margin:4px auto 12px;animation:grow 1.2s ease 2.8s forwards}
+.sum .fu{opacity:0;animation:fadeUp 1s ease both}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes artIn{from{opacity:0;filter:blur(12px);transform:scale(1.08)}to{opacity:1;filter:none;transform:none}}
+@keyframes nameIn{to{opacity:1;filter:none}}
+@keyframes grow{to{width:160px}}
+@keyframes breathe{50%{opacity:.6}}
+.ob{margin-top:8vh;animation:fadeUp 1s ease both;text-align:center}
+.dot{width:6px;height:6px;border-radius:50%;transition:all .4s ease;background:var(--line)}
+.dot.on{background:var(--red);width:18px;border-radius:9px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;background:rgba(21,21,29,.94);backdrop-filter:blur(12px);border:1px solid var(--line);padding:11px 18px;border-radius:14px;font-size:14px;z-index:30;box-shadow:0 10px 30px rgba(0,0,0,.5);animation:fadeUp .4s ease both;max-width:90%;text-align:center}
+.kpi{padding:14px;border-radius:18px;background:var(--glass);border:1px solid var(--line)}
+.kpi .v{font-size:21px;margin-top:6px;font-weight:400}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="dock"></div>
+<input type="file" id="artin" accept="image/*" hidden>
+<script>
+const KEY='alterego_proto_v6', OLDS=['alterego_proto_v5','alterego_proto_v4','alterego_proto_v3','alterego_proto_v2','alterego_proto_v1'];
+const DOM={
+  study:['STUDY','Classes, revision and focus'],
+  physique:['PHYSIQUE','Fitness and healthy routines'],
+  mindset:['MINDSET','Clarity, reflection and patience'],
+  selfcontrol:['SELF-CONTROL','Habits, routines and discipline'],
+  skills:['SKILLS','Learning, practice and projects']
+};
+const DK=Object.keys(DOM);
+const CH={study:'SPIDER-MAN',physique:'SUPERMAN',mindset:'BATMAN',selfcontrol:'SUPERMAN',skills:'CYBORG'};
+const BREAK_MS=5*60000;
+const TABS=[['home','Home'],['alters','Alter Egos'],['missions','Missions'],['progress','Progress'],['profile','Profile']];
+const RANKS=['Initiate','Apprentice','Adept','Veteran','Champion','Legend'];
+const ICON={
+  home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  alters:'<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/><path d="M16 4.5a4 4 0 0 1 0 7.5M22 21c0-3-2-5-4.5-5.7"/>',
+  missions:'<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',
+  progress:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'
+};
+const ic=(n,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ICON[n]}</svg>`;
+
+const DEF=()=>({name:'',ob:false,obStep:0,goals:[],rng:14,art:{},remind:'',lastRem:'',dom:Object.fromEntries(DK.map(k=>[k,0])),missions:[],habits:[],txs:[],sessions:[],mf:{dom:'all',st:'all'},timer:{run:false,end:0,left:25*60000,mins:25,pomo:false,phase:'work',subj:'',chap:''}});
+let S=(()=>{try{
+  const raw=localStorage.getItem(KEY)||OLDS.map(k=>localStorage.getItem(k)).find(Boolean);
+  const s=JSON.parse(raw||'null');
+  if(!s)return DEF();
+  return Object.assign(DEF(),s,{timer:Object.assign(DEF().timer,s.timer||{})});
+}catch(e){return DEF();}})();
+let tab='home',sel=null,sum=null,armed=null,showExp=false,msg='',FD='all',artKey=null,editing=null,calId=null;
+
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+const net=()=>DK.reduce((a,k)=>a+(S.dom[k]||0),0);
+const lvl=x=>Math.floor(x/100)+1;
+const prog=x=>((x%100)+100)%100;
+const rank=l=>RANKS[Math.min(RANKS.length-1,Math.floor((l-1)/2))];
+const today=()=>new Date().toLocaleDateString('en-CA');
+const dayOf=ts=>new Date(ts).toLocaleDateString('en-CA');
+const val=id=>(document.getElementById(id)?.value||'').trim();
+const uid=()=>Math.random().toString(36).slice(2,8)+Date.now().toString(36);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const domOpts=(sel)=>DK.map(k=>`<option value="${k}" ${sel===k?'selected':''}>${DOM[k][0]}</option>`).join('');
+const days=n=>{const a=[];for(let i=n-1;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);a.push(d.toLocaleDateString('en-CA'));}return a;};
+const artOf=k=>S.art&&S.art[k];
+const checkins=h=>Object.values(h.log).filter(v=>v!=='slip').length;
+
+function addTx(title,dom,xp,type){S.txs.unshift({t:title,d:dom,xp,type,ts:Date.now()});S.dom[dom]=(S.dom[dom]||0)+xp;}
+function say(m){msg=m;render();clearTimeout(say.t);say.t=setTimeout(()=>{msg='';render();},2600);}
+function streak(h){
+  let c=0;const d=new Date();
+  for(let i=0;i<400;i++){
+    const k=d.toLocaleDateString('en-CA');
+    if(h.log[k]==='done')c++;
+    else if(k!==today())break;
+    d.setDate(d.getDate()-1);
+  }
+  return c;
+}
+const ACH=[
+  ['First step','Complete your first mission',()=>S.missions.some(m=>m.status==='completed')],
+  ['On fire','Hold a 7-day habit streak',()=>S.habits.some(h=>streak(h)>=7)],
+  ['Scholar','Study for 5 hours in total',()=>S.sessions.reduce((a,s)=>a+s.m,0)>=300],
+  ['Centurion','Reach 100 net XP',()=>net()>=100],
+  ['All-rounder','Reach level 2 in three domains',()=>DK.filter(k=>lvl(S.dom[k]||0)>=2).length>=3],
+  ['Consistent','Log 10 habit check-ins',()=>S.habits.reduce((a,h)=>a+checkins(h),0)>=10]
+];
+
+/* ---------- timer ---------- */
+function left(){const t=S.timer;return t.run?Math.max(0,t.end-Date.now()):t.left;}
+function fmt(ms){const s=Math.ceil(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+function awardWork(ms){
+  const mins=Math.floor(ms/60000);
+  if(mins<1)return;
+  const xp=Math.min(mins,120), t=S.timer;
+  S.sessions.push({d:today(),s:t.subj,c:t.chap,m:mins,xp,ts:Date.now()});
+  addTx(`Study: ${t.subj||'Session'} (${mins} min)`,'study',xp,'study');
+}
+function tStart(){
+  const t=S.timer;
+  t.subj=val('tsub');t.chap=val('tch');
+  if(!t.run){
+    if(t.left<=0)t.left=(t.phase==='break'?BREAK_MS:t.mins*60000);
+    t.end=Date.now()+t.left;t.run=true;
+  }
+}
+function tPause(){const t=S.timer;if(t.run){t.left=Math.max(0,t.end-Date.now());t.run=false;}}
+function tReset(){const t=S.timer;t.run=false;t.phase='work';t.left=t.mins*60000;}
+function tSet(m){const t=S.timer;if(t.run||t.phase!=='work')return;t.mins=m;t.left=m*60000;}
+function tPomo(){const t=S.timer;if(t.run)return;t.pomo=!t.pomo;t.phase='work';t.left=t.mins*60000;}
+function tEnd(){
+  const t=S.timer;
+  if(t.phase==='work')awardWork(t.mins*60000-left());
+  t.run=false;t.phase='work';t.left=t.mins*60000;
+}
+setInterval(()=>{
+  const t=S.timer;
+  if(t.run&&Date.now()>=t.end){
+    t.run=false;
+    if(t.phase==='break'){t.phase='work';t.left=t.mins*60000;save();say('Break over. Ready when you are.');}
+    else{
+      awardWork(t.mins*60000);
+      if(t.pomo){t.phase='break';t.left=BREAK_MS;save();say('Session done. Take a short break.');}
+      else{t.left=t.mins*60000;save();say('Session complete. XP added.');}
+    }
+    return;
+  }
+  const d=document.getElementById('tdisp');if(d)d.textContent=fmt(left());
+},500);
+
+/* ---------- daily reminder (fires while the app is open; a phone notification if allowed) ---------- */
+setInterval(()=>{
+  if(!S.ob||!S.remind)return;
+  const n=new Date(), hm=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');
+  if(hm===S.remind&&S.lastRem!==today()){
+    S.lastRem=today();save();
+    try{if(window.Notification&&Notification.permission==='granted')new Notification('ALTER EGO',{body:'Time for your missions. Keep it steady.'});}catch(e){}
+    say('Reminder: time for your missions.');
+  }
+},20000);
+
+/* ---------- tiles and charts ---------- */
+function tile(k,cls=''){
+  const x=S.dom[k]||0, a=artOf(k);
+  return `<div class="tile ${cls}" data-a="summon" data-k="${k}">
+    ${a?`<img src="${a}" alt="">`:`<div class="ph">${DOM[k][0][0]}</div>`}
+    <div class="shade"></div>
+    <div class="tinfo">
+      <div class="tn">${CH[k]}</div>
+      <div class="tl">${rank(lvl(x))} · Lv ${lvl(x)} · ${x} XP</div>
+      <div class="bar thin"><div style="width:${prog(x)}%"></div></div>
+    </div>
+  </div>`;
+}
+function niceMax(v){const m=Math.max(1,...v.map(Math.abs));const p=Math.pow(10,Math.floor(Math.log10(m)));return Math.ceil(m/p)*p;}
+function lineChart(vals,labs){
+  const W=320,H=190,L=36,R=8,T=12,B=24,n=vals.length;
+  const mx=niceMax(vals), mn=Math.min(0,...vals)<0?-mx:0;
+  const yOf=v=>T+(mx-v)/(mx-mn)*(H-T-B);
+  const xOf=i=>L+(n===1?0:i/(n-1))*(W-L-R);
+  const pts=vals.map((v,i)=>[xOf(i),yOf(v)]);
+  const path=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+  const area=path+` L${xOf(n-1)} ${yOf(mn)} L${xOf(0)} ${yOf(mn)} Z`;
+  const step=Math.ceil(n/6);
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%">
+    <defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D71935" stop-opacity=".35"/><stop offset="1" stop-color="#D71935" stop-opacity="0"/></linearGradient></defs>
+    ${[mx,(mx+mn)/2,mn].map(t=>`<line x1="${L}" x2="${W-R}" y1="${yOf(t)}" y2="${yOf(t)}" stroke="rgba(255,255,255,.06)"/><text x="${L-8}" y="${yOf(t)+4}" font-size="11" fill="#92929F" text-anchor="end">${Math.round(t)}</text>`).join('')}
+    <path d="${area}" fill="url(#ga)"/>
+    <path d="${path}" fill="none" stroke="#D71935" stroke-width="2" stroke-linejoin="round"/>
+    ${n<=14?pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2.8" fill="#D71935"/>`).join(''):''}
+    ${labs.map((l,i)=>(i%step===0||i===n-1)?`<text x="${xOf(i)}" y="${H-6}" font-size="11" fill="#92929F" text-anchor="middle">${l}</text>`:'').join('')}
+  </svg>`;
+}
+function barChart(vals,labs){
+  const W=320,H=170,top=14,bot=140,mid=(top+bot)/2,half=(bot-top)/2;
+  const max=Math.max(1,...vals.map(Math.abs)),n=vals.length,bw=W/n,step=Math.ceil(n/6);
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%">
+    <line x1="0" x2="${W}" y1="${mid}" y2="${mid}" stroke="rgba(255,255,255,.1)"/>
+    ${vals.map((v,i)=>{
+      const bh=Math.abs(v)/max*(half-6), y=v>=0?mid-bh:mid;
+      const vt=n<=14&&v?`<text x="${i*bw+bw/2}" y="${v>=0?y-5:mid+bh+12}" font-size="10" fill="#E8E8EE" text-anchor="middle">${v}</text>`:'';
+      const lb=(i%step===0||i===n-1)?`<text x="${i*bw+bw/2}" y="${H-4}" font-size="11" fill="#92929F" text-anchor="middle">${labs[i]}</text>`:'';
+      return `<rect x="${i*bw+bw*.2}" y="${y}" width="${bw*.6}" height="${Math.max(bh,v?2:0)}" rx="3" fill="${v<0?'#E0646F':'#D71935'}" opacity=".9"/>${vt}${lb}`;
+    }).join('')}
+  </svg>`;
+}
+function donut(){
+  const parts=DK.map(k=>({k,v:Math.max(0,S.dom[k]||0)})).filter(p=>p.v>0);
+  const tot=parts.reduce((a,p)=>a+p.v,0);
+  if(!tot)return `<div class="empty">Earn some positive XP to see your balance.</div>`;
+  const C=2*Math.PI*40, shades=['#D71935','#B3182E','#8E1428','#6B1020','#E0646F'];
+  let acc=0;
+  const segs=parts.map((p,i)=>{const len=p.v/tot*C;const s=`<circle cx="50" cy="50" r="40" fill="none" stroke="${shades[i%5]}" stroke-width="12" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-acc}" transform="rotate(-90 50 50)"/>`;acc+=len;return s;}).join('');
+  return `<div class="row" style="justify-content:flex-start;gap:18px">
+    <svg viewBox="0 0 100 100" width="128" height="128"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="12"/>${segs}<text x="50" y="48" text-anchor="middle" font-size="10" fill="#92929F">Total</text><text x="50" y="62" text-anchor="middle" font-size="12" fill="#FFF">${tot} XP</text></svg>
+    <div style="flex:1">${parts.map((p,i)=>`<div class="row" style="padding:4px 0"><span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${shades[i%5]};margin-right:8px"></span>${DOM[p.k][0]}</span><span class="muted">${Math.round(p.v/tot*100)}%</span></div>`).join('')}</div>
+  </div>`;
+}
+function chartCard(title,sub,total,body){
+  return `<div class="card"><div class="row"><div><div>${title}</div><div class="muted">${sub}</div></div><div style="font-size:18px">${total}</div></div><div style="margin-top:12px">${body}</div></div>`;
+}
+function calendar(h){
+  const now=new Date(), y=now.getFullYear(), m=now.getMonth();
+  const first=new Date(y,m,1).getDay(), count=new Date(y,m+1,0).getDate();
+  const cells=[];
+  for(let i=0;i<first;i++)cells.push('<div class="d blank"></div>');
+  for(let d=1;d<=count;d++){
+    const key=new Date(y,m,d).toLocaleDateString('en-CA');
+    const st=h.log[key]||'';
+    const cls=[st,key===today()?'today':''].join(' ');
+    cells.push(`<div class="d ${cls}">${d}</div>`);
+  }
+  const doneM=Object.entries(h.log).filter(([k])=>k.startsWith(`${y}-${String(m+1).padStart(2,'0')}`)&&h.log[k]!=='slip').length;
+  const monthName=now.toLocaleDateString(undefined,{month:'long',year:'numeric'});
+  return `<div class="row" style="margin-bottom:12px"><div>${monthName}</div><div class="muted">${doneM} check-ins</div></div>
+  <div class="cal">${['S','M','T','W','T','F','S'].map(d=>`<div class="dw">${d}</div>`).join('')}${cells.join('')}</div>
+  <div class="legend"><span><i style="background:#D71935"></i>Done</span><span><i style="background:#6BAA75"></i>Avoided</span><span><i style="background:rgba(224,100,111,.6)"></i>Slipped</span></div>`;
+}
+
+/* ---------- views ---------- */
+function onboard(){
+  const st=S.obStep;
+  const dots=`<div class="wrap" style="justify-content:center;margin-bottom:26px">${[0,1,2,3].map(i=>`<span class="dot ${i===st?'on':''}"></span>`).join('')}</div>`;
+  const skip=`<button class="btn ghost small" data-a="skipOb">Skip</button>`;
+  let body='';
+  if(st===0){
+    body=`<div class="label">Welcome to</div>
+    <h1 style="font-size:34px;font-weight:300;letter-spacing:.28em;margin:10px 0 6px">ALTER EGO</h1>
+    <p class="muted">BECOME YOUR OWN HERO.</p>
+    <div style="text-align:left;margin:26px 0 22px">${DK.map(k=>`<div class="item row"><span>${DOM[k][0]}</span><span class="muted" style="text-align:right">${DOM[k][1]}</span></div>`).join('')}</div>
+    <div class="wrap" style="justify-content:center"><button class="btn" data-a="obNext">Continue</button>${skip}</div>`;
+  }else if(st===1){
+    body=`<div class="label">Step 2</div><h2 style="margin:8px 0 6px">What should we call you?</h2><p class="muted">You can change this later.</p>
+    <input id="nm" placeholder="Your name" value="${esc(S.name)}" style="text-align:center;margin-top:20px">
+    <div class="wrap" style="justify-content:center;margin-top:12px"><button class="btn ghost" data-a="obBack">Back</button><button class="btn" data-a="obNext">Continue</button>${skip}</div>`;
+  }else if(st===2){
+    body=`<div class="label">Step 3</div><h2 style="margin:8px 0 6px">Where do you want to start?</h2><p class="muted">Pick any areas. Optional.</p>
+    <div class="wrap" style="justify-content:center;margin:22px 0">${DK.map(k=>`<button class="chip ${S.goals.includes(k)?'on':''}" data-a="togGoal" data-k="${k}">${DOM[k][0]}</button>`).join('')}</div>
+    <div class="wrap" style="justify-content:center"><button class="btn ghost" data-a="obBack">Back</button><button class="btn" data-a="obNext">Continue</button>${skip}</div>`;
+  }else{
+    body=`<div class="label">Your alter egos</div>
+    <h2 style="margin:10px 0 8px;font-weight:300">Five versions of you, waiting.</h2>
+    <p class="muted" style="margin-bottom:24px">Complete missions, keep habits and log setbacks honestly. Each step earns XP and moves your character forward.</p>
+    <button class="btn wide" data-a="obDone">Enter ALTER EGO</button>`;
+  }
+  return `<div class="ob">${dots}${body}</div>`;
+}
+
+function home(){
+  const n=net(), td=today();
+  const pend=S.missions.filter(m=>m.status==='pending');
+  const doneT=S.missions.filter(m=>m.status==='completed'&&dayOf(m.done)===td).length;
+  const xpT=S.txs.filter(t=>dayOf(t.ts)===td).reduce((a,t)=>a+t.xp,0);
+  const C=2*Math.PI*44, p=prog(n);
+  const unlocked=ACH.filter(a=>a[2]()).length;
+  const best=Math.max(0,...S.habits.map(streak));
+  return `
+  <div class="row" style="margin-bottom:22px">
+    <div><div class="muted">${new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})}</div>
+    <h2 style="margin-top:4px">Hi, ${esc(S.name||'Hero')}</h2></div>
+    <span class="pill">${unlocked}/${ACH.length} badges</span>
+  </div>
+  <div class="card row" style="gap:18px">
+    <div class="ring">
+      <svg viewBox="0 0 104 104" width="104" height="104">
+        <circle cx="52" cy="52" r="44" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="6"/>
+        <circle cx="52" cy="52" r="44" fill="none" stroke="#D71935" stroke-width="6" stroke-linecap="round" stroke-dasharray="${p/100*C} ${C}" style="transition:stroke-dasharray 1s ease"/>
+      </svg>
+      <div class="c"><div class="label" style="font-size:9px">Level</div><div style="font-size:26px;font-weight:300">${lvl(n)}</div></div>
+    </div>
+    <div style="flex:1">
+      <div class="label">${rank(lvl(n))}</div>
+      <div style="font-size:30px;font-weight:300;margin:4px 0 6px">${n} <span class="muted" style="font-size:14px">net XP</span></div>
+      <div class="muted">${100-p} XP to level ${lvl(n)+1}</div>
+    </div>
+  </div>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:12px">
+    <div class="kpi"><div class="label" style="font-size:9px">Done</div><div class="v">${doneT}</div></div>
+    <div class="kpi"><div class="label" style="font-size:9px">Left</div><div class="v">${pend.length}</div></div>
+    <div class="kpi"><div class="label" style="font-size:9px">Best streak</div><div class="v">${best}d</div></div>
+  </div>
+  <div class="card row"><div><div class="label">Today's XP</div><div style="font-size:20px;margin-top:4px" class="${xpT<0?'neg':'pos'}">${xpT>0?'+':''}${xpT}</div></div>
+    <button class="btn small ghost" data-a="tab" data-t="missions">Start focus</button></div>
+  <div class="sec"><h3 style="font-size:16px">Alter Egos</h3><button class="chip" data-a="tab" data-t="alters">See all</button></div>
+  <div class="strip">${DK.map(k=>tile(k)).join('')}</div>
+  <div class="sec"><h3 style="font-size:16px">Today</h3><button class="chip" data-a="tab" data-t="missions">+ Add</button></div>
+  <div class="card">${pend.length?pend.slice(0,4).map(m=>`<div class="item row"><div><div>${esc(m.title)}</div><div class="muted">${DOM[m.dom][0]} · ${m.xp} XP</div></div><button class="btn small" data-a="mDone" data-id="${m.id}">Complete</button></div>`).join(''):'<div class="empty">Nothing pending. Add a mission to begin.</div>'}</div>
+  <div class="sec"><h3 style="font-size:16px">Recent</h3></div>
+  <div class="card">${S.txs.length?S.txs.slice(0,5).map(t=>`<div class="item row"><div><div>${esc(t.t)}</div><div class="muted">${DOM[t.d]?DOM[t.d][0]:''}</div></div><b class="${t.xp<0?'neg':'pos'}" style="font-weight:400">${t.xp>0?'+':''}${t.xp}</b></div>`).join(''):'<div class="empty">Your activity will appear here.</div>'}</div>`;
+}
+
+function alters(){
+  if(sel){
+    const k=sel,x=S.dom[k]||0,a=artOf(k);
+    const pm=S.missions.filter(m=>m.dom===k&&m.status==='pending').length;
+    const hb=S.habits.filter(h=>h.dom===k).length;
+    return `<button class="chip" data-a="back" style="margin-bottom:14px">← Back</button>
+    <div class="hero">
+      ${a?`<img src="${a}" alt="">`:`<div class="ph" style="font-size:120px">${DOM[k][0][0]}</div>`}
+      <div class="shade"></div>
+      <div class="tinfo">
+        <div class="label">${DOM[k][0]} · ${DOM[k][1]}</div>
+        <h2 style="font-size:30px;font-weight:300;letter-spacing:.2em;margin:8px 0 10px">${CH[k]}</h2>
+        <div class="row"><span>${rank(lvl(x))} · Level ${lvl(x)} <span class="muted">· ${x} XP</span></span><span class="muted">${prog(x)}/100</span></div>
+        <div class="bar" style="margin-top:10px"><div style="width:${prog(x)}%"></div></div>
+      </div>
+    </div>
+    <div class="wrap" style="margin-bottom:14px">
+      <button class="btn" data-a="summon" data-k="${k}">Summon</button>
+      <button class="btn ghost" data-a="pickArt" data-k="${k}">${a?'Change artwork':'Add artwork'}</button>
+      ${a?`<button class="btn soft" data-a="clearArt" data-k="${k}">${armed==='art'+k?'Tap again to remove':'Remove'}</button>`:''}
+    </div>
+    <div class="grid">
+      <div class="card" style="margin:0"><div class="label">Pending</div><div style="font-size:22px;margin-top:6px">${pm}</div></div>
+      <div class="card" style="margin:0"><div class="label">Habits</div><div style="font-size:22px;margin-top:6px">${hb}</div></div>
+    </div>
+    <button class="btn ghost wide" data-a="tab" data-t="missions">Add a mission</button>`;
+  }
+  return `<h2 style="margin-bottom:6px">Alter Egos</h2>
+  <p class="muted" style="margin-bottom:18px">Tap a character to summon them.</p>
+  <div class="tgrid">${DK.map((k,i)=>tile(k,i===4?'span2':'')).join('')}</div>
+  <p class="muted" style="font-size:12px;text-align:center">Open a character to add your own artwork. It is stored only on this device.</p>`;
+}
+
+function hrow(h){
+  const st=h.log[today()], sk=streak(h);
+  if(editing==='h'+h.id){
+    return `<div class="item"><input id="hen-${h.id}" value="${esc(h.name)}"><select id="hed-${h.id}">${domOpts(h.dom)}</select>
+      <div class="wrap"><button class="btn small" data-a="hSave" data-id="${h.id}">Save</button><button class="btn small ghost" data-a="cancelEdit">Cancel</button></div></div>`;
+  }
+  let btns;
+  if(h.type==='pos'){
+    btns=st?`<span class="pill">Done</span>`:`<button class="btn small" data-a="hOk" data-id="${h.id}">Mark done</button>`;
+  }else{
+    btns=st?`<span class="pill">${st==='avoid'?'Avoided':'Slipped'}</span>`
+      :`<button class="btn small" data-a="hOk" data-id="${h.id}">Avoided</button><button class="btn small ghost" data-a="hSlip" data-id="${h.id}">Slipped</button>`;
+  }
+  return `<div class="item row"><div><div>${esc(h.name)}</div><div class="muted">${DOM[h.dom][0]} · streak ${sk} · ${h.type==='pos'?'+':'-'}${h.xp} XP</div>
+    <div class="wrap" style="margin-top:8px"><button class="chip" data-a="hEdit" data-id="${h.id}">Edit</button><button class="chip" data-a="hDel" data-id="${h.id}">${armed==='hd'+h.id?'Tap again to delete':'Delete'}</button></div></div>
+    <div class="wrap" style="justify-content:flex-end">${btns}</div></div>`;
+}
+function mrow(m){
+  const pend=m.status==='pending', done=m.status==='completed';
+  if(editing===m.id){
+    return `<div class="card"><input id="et-${m.id}" value="${esc(m.title)}"><div class="grid"><select id="ed-${m.id}">${domOpts(m.dom)}</select><select id="ex-${m.id}">${[10,20,50].map(x=>`<option value="${x}" ${m.xp===x?'selected':''}>${x} XP</option>`).join('')}</select></div>
+      <div class="wrap"><button class="btn small" data-a="mSave" data-id="${m.id}">Save</button><button class="btn small ghost" data-a="cancelEdit">Cancel</button></div></div>`;
+  }
+  return `<div class="card" style="padding:16px"><div class="row"><div>
+      <div style="${done?'text-decoration:line-through;color:var(--mut)':''}">${esc(m.title)}</div>
+      <div class="muted">${DOM[m.dom][0]} · ${m.xp} XP · ${m.status}</div></div></div>
+    <div class="wrap" style="justify-content:flex-end;margin-top:10px">
+      ${pend?`<button class="btn small" data-a="mDone" data-id="${m.id}">Complete</button><button class="btn small ghost" data-a="mEdit" data-id="${m.id}">Edit</button><button class="btn small ghost" data-a="mCancel" data-id="${m.id}">Cancel</button>`:''}
+      <button class="btn small ghost" data-a="mDel" data-id="${m.id}">${armed===m.id?'Tap again':'Delete'}</button>
+    </div></div>`;
+}
+function missions(){
+  const t=S.timer, ms=left(), f=S.mf, isBreak=t.phase==='break';
+  const status=t.run?(isBreak?'Break':'Focusing'):(isBreak?'Break ready':(t.left<t.mins*60000?'Paused':'Ready'));
+  const list=S.missions.filter(m=>(f.dom==='all'||m.dom===f.dom)&&(f.st==='all'||m.status===f.st));
+  const habitBlock=S.habits.length?`<div class="card">${S.habits.map(hrow).join('')}</div>`:'';
+  const calH=S.habits.find(h=>h.id===calId)||S.habits[0];
+  const calBlock=calH?`<div class="sec"><h3 style="font-size:16px">Calendar</h3></div>
+    <div class="wrap" style="margin-bottom:10px">${S.habits.map(h=>`<button class="chip ${calH.id===h.id?'on':''}" data-a="calPick" data-id="${h.id}">${esc(h.name)}</button>`).join('')}</div>
+    <div class="card">${calendar(calH)}</div>`:'';
+  return `<h2 style="margin-bottom:16px">Missions</h2>
+  <div class="card" style="text-align:center">
+    <div class="label">${isBreak?'Break':'Focus'} · ${status}${t.pomo?' · Pomodoro':''}</div>
+    <div id="tdisp" style="font-size:56px;font-weight:200;font-variant-numeric:tabular-nums;margin:10px 0 6px;letter-spacing:.02em">${fmt(ms)}</div>
+    <div class="wrap" style="justify-content:center">
+      ${[25,50,90].map(m=>`<button class="chip ${t.mins===m?'on':''}" data-a="tmin" data-m="${m}">${m} min</button>`).join('')}
+      <button class="chip ${t.pomo?'on':''}" data-a="tpomo">Pomodoro</button>
+    </div>
+    <div style="margin-top:12px"><input id="tsub" placeholder="Subject (e.g. Maths)" value="${esc(t.subj||'')}"><input id="tch" placeholder="Chapter (optional)" value="${esc(t.chap||'')}"></div>
+    <div class="grid" style="margin-top:4px">
+      <button class="btn" data-a="${t.run?'tPause':'tStart'}">${t.run?'Pause':'Start'}</button>
+      <button class="btn ghost" data-a="tEnd">Save & finish</button>
+    </div>
+    <button class="chip" data-a="tReset">Reset</button>
+    <p class="muted" style="margin-top:10px;font-size:12px">1 XP per focus minute, up to 120 per session. Breaks give no XP.</p>
+  </div>
+  <div class="sec"><h3 style="font-size:16px">Habits</h3></div>
+  ${habitBlock||'<div class="card empty">No habits yet.</div>'}
+  <div class="card">
+    <input id="hn" placeholder="New habit name"><select id="hd">${domOpts()}</select>
+    <div class="grid" style="margin-top:4px"><button class="btn small" data-a="addHabit" data-type="pos">+ Build a habit</button><button class="btn small ghost" data-a="addHabit" data-type="neg">+ Reduce a habit</button></div>
+  </div>
+  ${calBlock}
+  <div class="sec"><h3 style="font-size:16px">New mission</h3></div>
+  <div class="card">
+    <input id="mt" placeholder="What will you do?">
+    <div class="grid"><select id="md">${domOpts()}</select><select id="mx">${[10,20,50].map(x=>`<option value="${x}">${x} XP</option>`).join('')}</select></div>
+    <button class="btn wide" data-a="addMission">Add mission</button>
+  </div>
+  <div class="sec"><h3 style="font-size:16px">All missions</h3></div>
+  <div class="wrap" style="margin-bottom:8px">
+    <button class="chip ${f.dom==='all'?'on':''}" data-a="mdom" data-d="all">All</button>
+    ${DK.map(k=>`<button class="chip ${f.dom===k?'on':''}" data-a="mdom" data-d="${k}">${DOM[k][0]}</button>`).join('')}
+  </div>
+  <div class="wrap" style="margin-bottom:12px">
+    ${['all','pending','completed','cancelled'].map(s=>`<button class="chip ${f.st===s?'on':''}" data-a="mst" data-s="${s}">${s}</button>`).join('')}
+  </div>
+  ${list.map(mrow).join('')||'<div class="empty">No missions match these filters.</div>'}`;
+}
+function progress(){
+  const r=S.rng, ds=days(r), labs=ds.map(d=>d.slice(8)+'/'+d.slice(5,7));
+  const pos=S.txs.filter(t=>t.xp>0).reduce((a,t)=>a+t.xp,0);
+  const neg=S.txs.filter(t=>t.xp<0).reduce((a,t)=>a+t.xp,0);
+  const md=S.missions.filter(m=>m.status==='completed').length;
+  const hc=S.habits.reduce((a,h)=>a+checkins(h),0);
+  const hrs=(S.sessions.reduce((a,s)=>a+s.m,0)/60).toFixed(1);
+  const xpBy=ds.map(d=>S.txs.filter(t=>dayOf(t.ts)===d).reduce((a,t)=>a+t.xp,0));
+  let run=0;const cum=xpBy.map(v=>run+=v);
+  const minBy=ds.map(d=>S.sessions.filter(s=>s.d===d).reduce((a,s)=>a+s.m,0));
+  const misBy=ds.map(d=>S.missions.filter(m=>m.status==='completed'&&dayOf(m.done)===d).length);
+  const xpRange=xpBy.reduce((a,b)=>a+b,0), sumMin=minBy.reduce((a,b)=>a+b,0), sumMis=misBy.reduce((a,b)=>a+b,0);
+  const kpi=(v,l,c='')=>`<div class="kpi"><div class="label" style="font-size:9px">${l}</div><div class="v ${c}">${v}</div></div>`;
+  const lst=S.txs.filter(t=>FD==='all'||t.d===FD).slice(0,50);
+  const badges=ACH.map(([n,d,ok])=>`<div class="badge ${ok()?'on':'off'}"><div style="font-size:13px">${n}</div><div class="muted" style="font-size:11px;margin-top:4px">${d}</div></div>`).join('');
+  return `<h2 style="margin-bottom:16px">Progress</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr 1fr">
+    ${kpi(net(),'Net XP')}${kpi('+'+pos,'Positive','pos')}${kpi(neg,'Negative','neg')}
+    ${kpi(md,'Missions')}${kpi(hc,'Habits')}${kpi(hrs+'h','Study')}
+  </div>
+  <div class="sec"><h3 style="font-size:16px">Badges</h3></div>
+  <div class="grid">${badges}</div>
+  <div class="wrap" style="margin-bottom:12px">${[7,14,30].map(n=>`<button class="chip ${r===n?'on':''}" data-a="rng" data-n="${n}">${n} days</button>`).join('')}</div>
+  ${chartCard('XP over time',`Running total, last ${r} days`,`${xpRange>=0?'+':''}${xpRange}`,lineChart(cum,labs))}
+  ${chartCard('Daily XP','Net gain or loss each day',`${xpRange>=0?'+':''}${xpRange}`,barChart(xpBy,labs))}
+  ${chartCard('Study time','Focus minutes per day',`${sumMin} min`,barChart(minBy,labs))}
+  ${chartCard('Missions','Completed per day',`${sumMis}`,barChart(misBy,labs))}
+  <div class="card"><div class="label" style="margin-bottom:14px">Balance</div>${donut()}</div>
+  <div class="card"><div class="label" style="margin-bottom:14px">Levels</div>
+    ${DK.map(k=>`<div style="margin-bottom:14px"><div class="row"><span>${DOM[k][0]} <span class="muted">· ${rank(lvl(S.dom[k]||0))}</span></span><span class="muted">Lv ${lvl(S.dom[k]||0)} · ${S.dom[k]||0} XP</span></div><div class="bar" style="margin-top:8px"><div style="width:${prog(S.dom[k]||0)}%"></div></div></div>`).join('')}
+  </div>
+  <div class="sec"><h3 style="font-size:16px">Activity</h3></div>
+  <div class="wrap" style="margin-bottom:12px">
+    <button class="chip ${FD==='all'?'on':''}" data-a="fdom" data-d="all">All</button>
+    ${DK.map(k=>`<button class="chip ${FD===k?'on':''}" data-a="fdom" data-d="${k}">${DOM[k][0]}</button>`).join('')}
+  </div>
+  <div class="card">${lst.length?lst.map(t=>`<div class="item row"><div><div>${esc(t.t)}</div><div class="muted">${DOM[t.d]?DOM[t.d][0]:''} · ${new Date(t.ts).toLocaleString(undefined,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</div></div><b class="${t.xp<0?'neg':'pos'}" style="font-weight:400">${t.xp>0?'+':''}${t.xp}</b></div>`).join(''):'<div class="empty">Nothing here yet.</div>'}</div>`;
+}
+function profile(){
+  const n=net();
+  return `<h2 style="margin-bottom:16px">Profile</h2>
+  <div class="card row" style="gap:16px">
+    <div style="width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#3a0d17,#171720);display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--red);flex:0 0 56px">${esc((S.name||'H')[0].toUpperCase())}</div>
+    <div style="flex:1"><div style="font-size:18px">${esc(S.name||'Hero')}</div><div class="muted">${rank(lvl(n))} · Level ${lvl(n)} · ${n} net XP</div></div>
+  </div>
+  <div class="card"><div class="label" style="margin-bottom:10px">Name</div>
+    <input id="pn" value="${esc(S.name)}"><button class="btn small" data-a="saveName">Save</button></div>
+  <div class="card"><div class="label" style="margin-bottom:6px">Daily reminder</div>
+    <p class="muted" style="margin-bottom:10px">Pick a time. The app reminds you while it is open, and sends a phone notification if you allow it.</p>
+    <div class="row"><input id="rt" type="time" value="${esc(S.remind)}" style="width:auto;margin:0"><button class="btn small" data-a="setRem">Save</button></div>
+    ${S.remind?`<div class="wrap" style="margin-top:10px"><span class="pill">Reminder at ${esc(S.remind)}</span><button class="chip" data-a="clearRem">Turn off</button></div>`:''}
+  </div>
+  <div class="card"><div class="label" style="margin-bottom:12px">Focus areas</div>
+    <div class="wrap">${DK.map(k=>`<button class="chip ${S.goals.includes(k)?'on':''}" data-a="togGoal" data-k="${k}">${DOM[k][0]}</button>`).join('')}</div></div>
+  <div class="card"><div class="label" style="margin-bottom:8px">Backup</div>
+    <p class="muted" style="margin-bottom:14px">Your data lives only in this browser. Export it regularly. To restore, paste the text below and import.</p>
+    <div class="wrap">
+      <button class="btn ghost small" data-a="exp">${showExp?'Hide backup':'Show backup'}</button>
+      <button class="btn soft small" data-a="wipe">${armed==='wipe'?'Tap again to erase':'Erase all data'}</button>
+    </div>
+    ${showExp?`<textarea readonly style="height:130px;font-size:12px;margin-top:12px">${esc(JSON.stringify(S))}</textarea>`:''}
+    <textarea id="imp" placeholder="Paste backup text here" style="height:80px;font-size:12px"></textarea>
+    <button class="btn small ghost" data-a="importData">${armed==='imp'?'Tap again to replace':'Import backup'}</button>
+  </div>`;
+}
+
+/* ---------- summon ---------- */
+function summon(){
+  const k=sum, x=S.dom[k]||0, a=artOf(k);
+  const name=[...CH[k]].map((c,i)=>`<span style="animation-delay:${1.6+i*.1}s">${c===' '?'&nbsp;':c}</span>`).join('');
+  const pic=a?`<img src="${a}" alt="">`:`<div class="ph" style="font-size:96px">${DOM[k][0][0]}</div>`;
+  return `<div class="sum">
+    <div class="glowbg"></div>
+    <div class="label fu" style="animation-delay:.2s;letter-spacing:.4em">Alter Ego Summoned</div>
+    <div class="art" style="margin-top:22px">${pic}</div>
+    <div class="name">${name}</div>
+    <div class="line"></div>
+    <p class="muted fu" style="animation-delay:3s">${DOM[k][0]} · ${rank(lvl(x))} · Level ${lvl(x)} · ${x} XP</p>
+    <button class="btn fu" style="margin-top:24px;animation-delay:3.6s" data-a="cont">Continue</button>
+  </div>`;
+}
+
+/* ---------- render ---------- */
+const VIEWS={home,alters,missions,progress,profile};
+function render(){
+  const app=document.getElementById('app'), dock=document.getElementById('dock');
+  if(!S.ob){app.innerHTML=onboard();dock.innerHTML='';return;}
+  app.innerHTML=VIEWS[tab]()+(msg?`<div class="toast">${esc(msg)}</div>`:'');
+  dock.innerHTML=`<nav class="dock">${TABS.map(([k,l])=>`<button data-a="tab" data-t="${k}" class="${tab===k?'on':''}">${ic(k,20)}<span>${l}</span></button>`).join('')}</nav>`;
+  document.querySelectorAll('.sum').forEach(n=>n.remove());
+  if(sum){document.body.insertAdjacentHTML('beforeend',summon());}
+}
+
+/* ---------- artwork upload ---------- */
+document.getElementById('artin').addEventListener('change',e=>{
+  const f=e.target.files[0]; e.target.value='';
+  if(!f||!artKey)return;
+  const img=new Image();
+  img.onload=()=>{
+    const c=document.createElement('canvas');
+    const sc=Math.min(1,520/Math.max(img.width,img.height));
+    c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    S.art=S.art||{};S.art[artKey]=c.toDataURL('image/jpeg',.86);
+    save();say('Artwork saved.');
+  };
+  img.onerror=()=>say('Could not read that image.');
+  img.src=URL.createObjectURL(f);
+});
+
+/* ---------- actions ---------- */
+function act(a,d){
+  const prev=armed; armed=null;
+  switch(a){
+    case 'skipOb': S.name=S.name||'Hero'; S.ob=true; S.obStep=0; break;
+    case 'obNext': if(S.obStep===1){S.name=val('nm')||S.name||'Hero';} S.obStep=Math.min(3,S.obStep+1); break;
+    case 'obBack': S.obStep=Math.max(0,S.obStep-1); break;
+    case 'togGoal': {const k=d.k; S.goals=S.goals.includes(k)?S.goals.filter(g=>g!==k):[...S.goals,k]; break;}
+    case 'obDone': S.name=S.name||'Hero'; S.ob=true; S.obStep=0; say('Welcome, '+S.name+'.'); break;
+    case 'tab': tab=d.t; sel=null; editing=null; break;
+    case 'summon': sum=d.k; save(); render(); return;
+    case 'cont': sel=sum; sum=null; tab='alters'; break;
+    case 'back': sel=null; break;
+    case 'pickArt': artKey=d.k; document.getElementById('artin').click(); return;
+    case 'clearArt': {
+      if(prev==='art'+d.k){delete S.art[d.k];say('Artwork removed.');}
+      else armed='art'+d.k;
+      break;
+    }
+    case 'addMission': {
+      const t=val('mt'); if(!t)return;
+      S.missions.unshift({id:uid(),title:t,dom:val('md'),xp:+val('mx'),status:'pending',created:Date.now(),done:null});
+      say('Mission added.'); break;
+    }
+    case 'mDone': {
+      const m=S.missions.find(x=>x.id===d.id);
+      if(m&&m.status==='pending'){m.status='completed';m.done=Date.now();addTx('Mission: '+m.title,m.dom,m.xp,'mission');say('Complete. +'+m.xp+' XP');}
+      break;
+    }
+    case 'mEdit': editing=d.id; break;
+    case 'mSave': {
+      const m=S.missions.find(x=>x.id===d.id);
+      if(m){const t=val('et-'+m.id); if(t)m.title=t; m.dom=val('ed-'+m.id)||m.dom; m.xp=+val('ex-'+m.id)||m.xp;}
+      editing=null; say('Mission updated.'); break;
+    }
+    case 'cancelEdit': editing=null; break;
+    case 'mCancel': {const m=S.missions.find(x=>x.id===d.id); if(m&&m.status==='pending')m.status='cancelled'; break;}
+    case 'mDel': {
+      if(prev===d.id){S.missions=S.missions.filter(x=>x.id!==d.id);say('Mission deleted.');}
+      else armed=d.id;
+      break;
+    }
+    case 'mdom': S.mf.dom=d.d; break;
+    case 'mst': S.mf.st=d.s; break;
+    case 'addHabit': {
+      const n=val('hn'); if(!n)return;
+      S.habits.push({id:uid(),name:n,dom:val('hd'),type:d.type,xp:10,log:{}});
+      say('Habit added.'); break;
+    }
+    case 'hEdit': editing='h'+d.id; break;
+    case 'hSave': {
+      const h=S.habits.find(x=>x.id===d.id);
+      if(h){const n=val('hen-'+h.id); if(n)h.name=n; h.dom=val('hed-'+h.id)||h.dom;}
+      editing=null; say('Habit updated.'); break;
+    }
+    case 'hDel': {
+      if(prev==='hd'+d.id){S.habits=S.habits.filter(x=>x.id!==d.id);say('Habit deleted. Its history is removed too.');}
+      else armed='hd'+d.id;
+      break;
+    }
+    case 'calPick': calId=d.id; break;
+    case 'hOk': {
+      const h=S.habits.find(x=>x.id===d.id), k=today();
+      if(h&&!h.log[k]){h.log[k]=h.type==='pos'?'done':'avoid';addTx(h.name,h.dom,h.xp,'habit');say('Logged. +'+h.xp+' XP');}
+      break;
+    }
+    case 'hSlip': {
+      const h=S.habits.find(x=>x.id===d.id), k=today();
+      if(h&&!h.log[k]){h.log[k]='slip';addTx(h.name+' (setback)',h.dom,-h.xp,'setback');say('Setback logged: -'+h.xp+' XP');}
+      break;
+    }
+    case 'tmin': tSet(+d.m); break;
+    case 'tpomo': tPomo(); break;
+    case 'tStart': tStart(); break;
+    case 'tPause': tPause(); break;
+    case 'tReset': tReset(); break;
+    case 'tEnd': {const had=S.sessions.length; tEnd(); if(S.sessions.length>had)say('Session saved. XP added.'); break;}
+    case 'fdom': FD=d.d; break;
+    case 'rng': S.rng=+d.n; break;
+    case 'saveName': S.name=val('pn')||S.name; say('Name saved.'); break;
+    case 'setRem': {
+      const t=val('rt');
+      if(!t){say('Pick a time first.');break;}
+      S.remind=t; S.lastRem='';
+      try{if(window.Notification&&Notification.permission==='default')Notification.requestPermission();}catch(e){}
+      say('Reminder set for '+t+'.'); break;
+    }
+    case 'clearRem': S.remind=''; say('Reminder turned off.'); break;
+    case 'exp': showExp=!showExp; break;
+    case 'importData': {
+      if(prev!=='imp'){armed='imp';break;}
+      try{
+        const o=JSON.parse(val('imp'));
+        if(!o||typeof o!=='object'||!o.dom||!Array.isArray(o.txs)||!Array.isArray(o.missions))throw new Error('bad');
+        S=Object.assign(DEF(),o,{timer:Object.assign(DEF().timer,o.timer||{})});
+        S.ob=true;say('Backup imported.');
+      }catch(e){say('That backup text is not valid.');}
+      break;
+    }
+    case 'wipe': {
+      if(prev==='wipe'){localStorage.removeItem(KEY);location.reload();return;}
+      armed='wipe'; break;
+    }
+  }
+  save(); render();
+}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');
+  if(b) act(b.dataset.a,b.dataset);
+});
+
+render();
+</script>
+</body>
+</html>
